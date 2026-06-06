@@ -1,0 +1,40 @@
+# Environment and configuration
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Dependencies
+vendor/
+node_modules/
+
+# Build and logs
+logs/
+*.log
+dist/
+build/
+
+# Database
+*.sqlite
+*.sqlite3
+*.db
+
+# Uploads
+uploads/*
+!uploads/.gitkeep
+
+# Sessions
+sessions/*
+!sessions/.gitkeep
+
+# System files
+.AppleDouble
+.AppleDB_*
+Thumbs.db

@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  php-app:
+    build: .
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+      - ./uploads:/var/www/html/uploads
+      - ./database:/var/www/html/database
+    environment:
+      - PHP_IDE_CONFIG=serverName=trackmylga
+      - SESSION_SAVE_PATH=/var/www/html/sessions
+    networks:
+      - trackmylga-network
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: trackmylga
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_PASSWORD: trackuser
+      MYSQL_USER: trackuser
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+    ports:
+      - "3306:3306"
+    networks:
+      - trackmylga-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+networks:
+  trackmylga-network:
+    driver: bridge
+
+volumes:
+  mysql_data:

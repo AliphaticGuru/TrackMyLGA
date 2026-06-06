@@ -1,0 +1,21 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Set the base URL
+    RewriteBase /
+    
+    # Prevent access to hidden files and directories
+    RewriteRule "^\." - [F]
+    
+    # Route all requests to public folder
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ /public/index.php?path=$1 [QSA,L]
+</IfModule>
+
+# Disable directory listing
+Options -Indexes
+
+# Set upload size limits
+php_value upload_max_filesize 5M
+php_value post_max_size 5M
